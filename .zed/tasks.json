@@ -1,7 +1,7 @@
 [
     {
         "label": "odin: build & run",
-        "command": "./build.sh debug && ./build/debug/app",
+        "command": "./build.sh debug && ./build/debug/blocks",
         "cwd": "$ZED_WORKTREE_ROOT",
         "reveal": "always",
         "use_new_terminal": false,
@@ -33,7 +33,7 @@
     },
     {
         "label": "odin: test",
-        "command": "odin test src 2>&1 | sed -E 's/^(.+)\\(([0-9]+):([0-9]+)\\)/\\1:\\2:\\3/'",
+        "command": "odin test src/game 2>&1 | sed -E 's/^(.+)\\(([0-9]+):([0-9]+)\\)/\\1:\\2:\\3/'",
         "cwd": "$ZED_WORKTREE_ROOT",
         "reveal": "always",
         "use_new_terminal": false,

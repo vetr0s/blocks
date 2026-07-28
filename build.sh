@@ -17,7 +17,7 @@ set -euo pipefail
 MODE="${1:-debug}"
 # Mirrored in .zed/tasks.json and .zed/debug.json. Change all three together
 # or the debugger will silently launch a stale binary from the old path.
-NAME="app"
+NAME="blocks"
 SRC="src"
 OUT_DIR="build/$MODE"
 

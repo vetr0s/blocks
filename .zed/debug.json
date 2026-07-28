@@ -1,9 +1,9 @@
 [
     {
-        "label": "Debug app (CodeLLDB)",
+        "label": "Debug blocks (CodeLLDB)",
         "adapter": "CodeLLDB",
         "request": "launch",
-        "program": "$ZED_WORKTREE_ROOT/build/debug/app",
+        "program": "$ZED_WORKTREE_ROOT/build/debug/blocks",
         "cwd": "$ZED_WORKTREE_ROOT",
         "args": []
     }
