@@ -27,6 +27,7 @@ Piece :: struct {
 	y:    int,
 }
 
+@(rodata)
 PIECE_COLOR := [Piece_Kind]Cell {
 	.I = .Cyan,
 	.J = .Blue,
