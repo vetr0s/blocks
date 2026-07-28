@@ -1,4 +1,5 @@
 build/
+notes.md
 bin/
 *.o
 *.obj
