@@ -14,6 +14,8 @@
 
 set -euo pipefail
 
+START_TIME=$(date +%s.%N)
+
 MODE="${1:-debug}"
 # Mirrored in .zed/tasks.json and .zed/debug.json. Change all three together
 # or the debugger will silently launch a stale binary from the old path.
@@ -40,3 +42,8 @@ odin build "$SRC" -out:"$OUT_DIR/$NAME" "${FLAGS[@]}" 2>&1 \
     | sed -E 's/^(.+)\(([0-9]+):([0-9]+)\)/\1:\2:\3/'
 
 echo "built $OUT_DIR/$NAME"
+
+# Build timer output
+END_TIME=$(date +%s.%N)
+ELAPSED=$(echo "$END_TIME - $START_TIME" | bc)
+printf "[Finished in %.3fs]\n" "$ELAPSED"
