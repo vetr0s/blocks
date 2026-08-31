@@ -1,17 +1,19 @@
 # blocks
 
-A falling-block puzzle game in Odin, drawn with raylib. A parody of Block
-Blast.
+A falling-block puzzle game in Odin, drawn with raylib. It is a parody of
+Block Blast.
+
+The project is still scaffolding. The window opens and the loop runs, but
+`game.update` is empty and most rule procedures call `unimplemented()`.
 
 ## Requirements
 
 - [Odin](https://odin-lang.org/docs/install/) on your `PATH`
-- Zed with the **Odin** extension installed, for autocomplete and highlighting
+- Zed with the **Odin** extension for autocomplete and highlighting
 
-raylib ships inside Odin's `vendor` collection, so there is nothing else to
-install.
+raylib ships in Odin's `vendor` collection. There is nothing else to install.
 
-## Quick start
+## Build
 
 ```sh
 ./build.sh          # debug build
@@ -19,53 +21,30 @@ install.
 ./build/debug/blocks
 ```
 
-In Zed, run `task: spawn` from the command palette and pick
-**odin: build & run**.
+In Zed, run `task: spawn` and pick **odin: build & run**.
+
+The project also has tasks for debug and release builds, type checking, and
+running every `@(test)` procedure in `src/game`.
 
 ## Layout
 
-```
+```text
 src/main.odin       window, frame loop, key bindings
-src/game/           rules only, no raylib, testable headless
-  board.odin        the playfield grid
-  piece.odin        tetromino kinds, rotation, wall kicks
+src/game/           rules with no raylib dependency
+  board.odin        playfield grid
+  piece.odin        pieces, rotation, wall kicks
   bag.odin          shuffled piece generator
-  game.odin         game state and the update step
-src/render/         raylib drawing, reads game state and mutates nothing
-build.sh            build script, rewrites compiler errors for Zed
-ols.json            language server settings
-odinfmt.json        formatter settings, applied on save
-.zed/               tasks, debugger config, editor settings
+  game.odin         game state and update step
+src/render/         raylib drawing
+build.sh            build script
+.zed/               tasks, debugger, editor settings
 ```
 
-`build/` is generated and gitignored.
+`build/` is generated and ignored by Git.
 
-## State
+The debugger launches `build/debug/blocks`, so run a debug build first. The
+binary name also appears in `build.sh`, `.zed/tasks.json`, and
+`.zed/debug.json`. Change all three together.
 
-Scaffolding. The window opens and the loop runs, but `game.update` is empty and
-most rules procs call `unimplemented()`. They panic loudly on purpose, so a
-missing rule shows up the moment it is reached instead of failing quietly.
-
-## Tasks
-
-| Task | What it does |
-| --- | --- |
-| `odin: build & run` | debug build, then runs the binary |
-| `odin: build (debug)` | `-debug -o:none` |
-| `odin: build (release)` | `-o:speed -no-bounds-check` |
-| `odin: check` | type check without producing a binary |
-| `odin: test` | runs every `@(test)` proc in `src/game` |
-
-## Debugging
-
-`.zed/debug.json` launches `build/debug/blocks` under CodeLLDB. It has no build
-step wired to it, so run a debug build first or it starts a stale binary.
-
-The binary name appears in `build.sh`, `.zed/tasks.json`, and `.zed/debug.json`.
-Change all three together.
-
-## Why build.sh exists
-
-Odin reports errors as `path/main.odin(12:5)`. Zed's terminal only turns
-`path/file.odin:12:5` into a clickable link. `build.sh` pipes the compiler
-through `sed` to rewrite the first form into the second.
+Odin prints errors as `path/main.odin(12:5)`. `build.sh` rewrites them as
+`path/file.odin:12:5` so Zed makes the locations clickable.
